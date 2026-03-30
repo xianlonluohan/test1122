@@ -1,0 +1,390 @@
+/* ========================================
+   综合 Markdown 转 PDF 样式
+   - 基础 GitHub 风格
+   - 表格、列表、任务列表优化
+   - 代码块高亮（兼容 .sourceCode）
+   - 修复斜体、引用块边框、任务列表对齐、图片尺寸等
+======================================== */
+
+@page {
+    margin: 1.5cm;
+}
+
+body {
+    font-family: "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #24292e;
+    background-color: #fff;
+    padding: 0.5rem;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* 强制粗体与斜体 */
+strong,
+b {
+    font-weight: 700 !important;
+}
+
+em,
+i {
+    font-style: italic !important;
+}
+
+/* 标题 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 24px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2em;
+    border-bottom: 1px solid #eaecef;
+    padding-bottom: 0.3em;
+}
+
+h2 {
+    font-size: 1.5em;
+    border-bottom: 1px solid #eaecef;
+    padding-bottom: 0.3em;
+}
+
+h3 {
+    font-size: 1.25em;
+}
+
+h4 {
+    font-size: 1em;
+}
+
+h5 {
+    font-size: 0.875em;
+}
+
+h6 {
+    font-size: 0.85em;
+    color: #6a737d;
+}
+
+/* 链接 */
+a {
+    color: #0366d6;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 列表 */
+ul,
+ol {
+    padding-left: 2em;
+}
+
+li+li {
+    margin-top: 0.25em;
+}
+
+/* 代码块 */
+pre,
+code {
+    font-family: "SF Mono", Monaco, "Courier New", monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background-color: #f6f8fa;
+    border-radius: 3px;
+}
+
+code {
+    padding: 0.2em 0.4em;
+    margin: 0;
+}
+
+pre {
+    padding: 16px;
+    overflow: auto;
+    line-height: 1.45;
+    border-radius: 3px;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* 表格 */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    display: block;
+    overflow: auto;
+}
+
+th,
+td {
+    border: 1px solid #dfe2e5;
+    padding: 6px 13px;
+}
+
+th {
+    background-color: #f6f8fa;
+    font-weight: 600;
+}
+
+tr {
+    background-color: #fff;
+    border-top: 1px solid #c6cbd1;
+}
+
+tr:nth-child(2n) {
+    background-color: #f6f8fa;
+}
+
+/* 引用块：蓝色左边框 */
+blockquote {
+    margin: 0;
+    padding: 0 1em;
+    color: #6a737d;
+    border-left: 0.25em solid #0366d6;
+}
+
+/* 图片 */
+img {
+    max-width: 100%;
+    box-sizing: content-box;
+    background-color: #fff;
+}
+
+/* 允许内联 width/height 覆盖 max-width */
+img[style*="width"] {
+    max-width: none;
+}
+
+/* 水平分割线 */
+hr {
+    height: 0.25em;
+    padding: 0;
+    margin: 24px 0;
+    background-color: #e1e4e8;
+    border: 0;
+}
+
+/* 任务列表（修正复选框对齐） */
+.task-list-item {
+    list-style-type: none !important;
+}
+
+.task-list-item input[type="checkbox"] {
+    margin-right: 0.5em;
+    vertical-align: middle;
+}
+
+.checklist {
+    list-style-type: none;
+}
+
+.checklist input {
+    margin: 0 0.2em 0.25em -1.6em;
+    vertical-align: middle;
+}
+
+/* ===== Pygments 高亮样式（.sourceCode 兼容） ===== */
+.sourceCode .hll {
+    background-color: #ffffcc;
+}
+
+.sourceCode .c,
+.sourceCode .ch,
+.sourceCode .cm,
+.sourceCode .cpf,
+.sourceCode .c1,
+.sourceCode .cs {
+    color: #808080;
+    font-style: italic;
+}
+
+.sourceCode .err {
+    border: 1px solid #FF0000;
+}
+
+.sourceCode .k,
+.sourceCode .kc,
+.sourceCode .kd,
+.sourceCode .kn,
+.sourceCode .kr,
+.sourceCode .nt {
+    color: #008000;
+    font-weight: bold;
+}
+
+.sourceCode .o {
+    color: #666666;
+}
+
+.sourceCode .gd {
+    color: #A00000;
+}
+
+.sourceCode .ge {
+    font-style: italic;
+}
+
+.sourceCode .gr {
+    color: #FF0000;
+}
+
+.sourceCode .gh {
+    color: #000080;
+    font-weight: bold;
+}
+
+.sourceCode .gi {
+    color: #00A000;
+}
+
+.sourceCode .go {
+    color: #888888;
+}
+
+.sourceCode .gp {
+    color: #000080;
+    font-weight: bold;
+}
+
+.sourceCode .gs {
+    font-weight: bold;
+}
+
+.sourceCode .gu {
+    color: #800080;
+    font-weight: bold;
+}
+
+.sourceCode .gt {
+    color: #0044DD;
+}
+
+.sourceCode .kp {
+    color: #008000;
+}
+
+.sourceCode .kt {
+    color: #B00040;
+}
+
+.sourceCode .m,
+.sourceCode .mb,
+.sourceCode .mf,
+.sourceCode .mh,
+.sourceCode .mi,
+.sourceCode .mo,
+.sourceCode .il {
+    color: #C78100;
+}
+
+.sourceCode .s,
+.sourceCode .sa,
+.sourceCode .sb,
+.sourceCode .sc,
+.sourceCode .dl,
+.sourceCode .sd,
+.sourceCode .s2,
+.sourceCode .sh,
+.sourceCode .s1 {
+    color: #BA2121;
+}
+
+.sourceCode .na {
+    color: #7D9029;
+}
+
+.sourceCode .nb,
+.sourceCode .bp {
+    color: #008000;
+}
+
+.sourceCode .nc,
+.sourceCode .nn {
+    color: #0000FF;
+    font-weight: bold;
+}
+
+.sourceCode .no {
+    color: #880000;
+}
+
+.sourceCode .nd {
+    color: #AA22FF;
+}
+
+.sourceCode .ni {
+    color: #999999;
+    font-weight: bold;
+}
+
+.sourceCode .ne {
+    color: #D2413A;
+    font-weight: bold;
+}
+
+.sourceCode .nf,
+.sourceCode .fm {
+    color: #0000FF;
+}
+
+.sourceCode .nl {
+    color: #A0A000;
+}
+
+.sourceCode .nv,
+.sourceCode .vc,
+.sourceCode .vg,
+.sourceCode .vi,
+.sourceCode .vm {
+    color: #19177C;
+}
+
+.sourceCode .ow {
+    color: #AA22FF;
+    font-weight: bold;
+}
+
+.sourceCode .w {
+    color: #bbbbbb;
+}
+
+.sourceCode .se {
+    color: #BB6622;
+    font-weight: bold;
+}
+
+.sourceCode .si {
+    color: #BB6688;
+    font-weight: bold;
+}
+
+.sourceCode .sr {
+    color: #BB6688;
+}
+
+.sourceCode .ss {
+    color: #19177C;
+}
+
+/* 防止代码块内换行断裂 */
+pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
